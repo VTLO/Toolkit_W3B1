@@ -5,6 +5,9 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
@@ -26,6 +29,7 @@ import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.Socket;
 import java.net.URL;
+import java.net.UnknownHostException;
 import java.security.MessageDigest;
 import java.security.PublicKey;
 import java.security.cert.Certificate;
@@ -88,7 +92,7 @@ public class Bridge {
                     else if ("tcp".equals(method)) out = tcp(a);
                     else if ("udp".equals(method)) out = udp(a);
                     else if ("ping".equals(method)) out = new JSONObject().put("vtlo", true).put("mode", "android");
-                    else out = err("Not available on Android: " + method + " (use the PC server)");
+                    else out = err("Not available on Android: " + method + " (use the PC server)").put("skipped", true);
                 } catch (Throwable t) {
                     out = err(t.getClass().getSimpleName() + ": " + t.getMessage());
                 }
@@ -126,6 +130,104 @@ public class Bridge {
         return ctx.getSocketFactory();
     }
 
+    /* ------------------------------------------------------------ DNS fallback */
+    /**
+     * Host names resolve through Android's system resolver. If it fails (no network bound to the
+     * process, private DNS hiccup, restricted profile...), ask the device's own DNS servers, then
+     * public resolvers, directly over UDP, so every check still reaches its target.
+     */
+    private InetAddress resolve(String host) throws Exception {
+        try {
+            return InetAddress.getByName(host);
+        } catch (UnknownHostException e) {
+            List<String> servers = new ArrayList<String>();
+            try {
+                ConnectivityManager cm = (ConnectivityManager) act.getSystemService(Context.CONNECTIVITY_SERVICE);
+                if (android.os.Build.VERSION.SDK_INT >= 23) {
+                    Network n = (Network) cm.getClass().getMethod("getActiveNetwork").invoke(cm);
+                    LinkProperties lp = n == null ? null : cm.getLinkProperties(n);
+                    if (lp != null) for (InetAddress d : lp.getDnsServers()) servers.add(d.getHostAddress());
+                } else {
+                    for (Network n : cm.getAllNetworks()) {
+                        LinkProperties lp = cm.getLinkProperties(n);
+                        if (lp != null) for (InetAddress d : lp.getDnsServers()) servers.add(d.getHostAddress());
+                    }
+                }
+            } catch (Throwable ignored) { }
+            for (String d : new String[]{"1.1.1.1", "8.8.8.8", "9.9.9.9"}) if (!servers.contains(d)) servers.add(d);
+            for (int type : new int[]{1, 28}) {
+                for (String d : servers) {
+                    try {
+                        InetAddress r = udpLookup(host, type, d);
+                        if (r != null) return InetAddress.getByAddress(host, r.getAddress());
+                    } catch (Exception ignored) { }
+                }
+            }
+            throw e;
+        }
+    }
+
+    private static InetAddress udpLookup(String host, int type, String server) throws Exception {
+        ByteArrayOutputStream q = new ByteArrayOutputStream();
+        int id = (int) (Math.random() * 65535);
+        q.write(id >> 8); q.write(id & 255); q.write(1); q.write(0);
+        q.write(0); q.write(1); for (int i = 0; i < 6; i++) q.write(0);
+        for (String label : host.split("\\.")) {
+            if (label.length() == 0) continue;
+            byte[] b = label.getBytes("UTF-8");
+            q.write(b.length); q.write(b, 0, b.length);
+        }
+        q.write(0); q.write(type >> 8); q.write(type & 255); q.write(0); q.write(1);
+        byte[] qb = q.toByteArray();
+        DatagramSocket s = new DatagramSocket();
+        try {
+            s.setSoTimeout(2500);
+            s.send(new DatagramPacket(qb, qb.length, InetAddress.getByName(server), 53));
+            byte[] buf = new byte[1500];
+            DatagramPacket p = new DatagramPacket(buf, buf.length);
+            s.receive(p);
+            int len = p.getLength();
+            if (len < 12 || ((buf[0] & 255) << 8 | (buf[1] & 255)) != id || (buf[3] & 15) != 0) return null;
+            int an = (buf[6] & 255) << 8 | (buf[7] & 255);
+            int o = 12;
+            while (o < len && buf[o] != 0) { if ((buf[o] & 0xC0) == 0xC0) { o++; break; } o += (buf[o] & 255) + 1; }
+            o += 5;
+            for (int i = 0; i < an && o < len; i++) {
+                while (o < len) {
+                    int l = buf[o] & 255;
+                    if ((l & 0xC0) == 0xC0) { o += 2; break; }
+                    o++; if (l == 0) break; o += l;
+                }
+                int t = (buf[o] & 255) << 8 | (buf[o + 1] & 255);
+                int rdl = (buf[o + 8] & 255) << 8 | (buf[o + 9] & 255);
+                o += 10;
+                if ((t == 1 && rdl == 4) || (t == 28 && rdl == 16)) {
+                    byte[] ad = new byte[rdl];
+                    System.arraycopy(buf, o, ad, 0, rdl);
+                    return InetAddress.getByAddress(ad);
+                }
+                o += rdl;
+            }
+            return null;
+        } finally {
+            s.close();
+        }
+    }
+
+    /** Keeps the real host name for SNI when the connection goes to a fallback-resolved IP. */
+    private static SSLSocketFactory sniFactory(final SSLSocketFactory d, final String host) {
+        return new SSLSocketFactory() {
+            public String[] getDefaultCipherSuites() { return d.getDefaultCipherSuites(); }
+            public String[] getSupportedCipherSuites() { return d.getSupportedCipherSuites(); }
+            private Socket sni(Socket s) { if (s instanceof SSLSocket) setSni((SSLSocket) s, host); return s; }
+            public Socket createSocket(Socket s, String h, int p, boolean ac) throws java.io.IOException { return sni(d.createSocket(s, host, p, ac)); }
+            public Socket createSocket(String h, int p) throws java.io.IOException { return sni(d.createSocket(h, p)); }
+            public Socket createSocket(String h, int p, InetAddress la, int lp) throws java.io.IOException { return sni(d.createSocket(h, p, la, lp)); }
+            public Socket createSocket(InetAddress h, int p) throws java.io.IOException { return sni(d.createSocket(h, p)); }
+            public Socket createSocket(InetAddress h, int p, InetAddress la, int lp) throws java.io.IOException { return sni(d.createSocket(h, p, la, lp)); }
+        };
+    }
+
     /* ------------------------------------------------------------ http */
     private JSONObject http(JSONObject a) throws Exception {
         String url = a.getString("url");
@@ -134,9 +236,18 @@ public class Bridge {
         long t0 = System.currentTimeMillis();
         JSONArray chain = new JSONArray();
         for (int hop = 0; hop < 12; hop++) {
-            HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+            URL u = new URL(url);
+            String viaIp = null;
+            try {
+                InetAddress.getByName(u.getHost());
+            } catch (UnknownHostException e) {
+                viaIp = resolve(u.getHost()).getHostAddress();
+            }
+            URL target = viaIp == null ? u : new URL(u.getProtocol(), viaIp.contains(":") ? "[" + viaIp + "]" : viaIp, u.getPort(), u.getFile());
+            HttpURLConnection c = (HttpURLConnection) target.openConnection();
+            if (viaIp != null) c.setRequestProperty("Host", u.getPort() > 0 ? u.getHost() + ":" + u.getPort() : u.getHost());
             if (c instanceof HttpsURLConnection) {
-                ((HttpsURLConnection) c).setSSLSocketFactory(looseFactory(null));
+                ((HttpsURLConnection) c).setSSLSocketFactory(viaIp == null ? looseFactory(null) : sniFactory(looseFactory(null), u.getHost()));
                 ((HttpsURLConnection) c).setHostnameVerifier(new HostnameVerifier() {
                     public boolean verify(String h, SSLSession s) { return true; }
                 });
@@ -217,7 +328,7 @@ public class Bridge {
         String host = a.getString("host");
         int port = a.optInt("port", 443);
         Socket raw = new Socket();
-        raw.connect(new InetSocketAddress(host, port), 12000);
+        raw.connect(new InetSocketAddress(resolve(host), port), 12000);
         raw.setSoTimeout(12000);
         SSLSocket s = (SSLSocket) looseFactory(null).createSocket(raw, host, port, true);
         setSni(s, host);
@@ -274,12 +385,13 @@ public class Bridge {
         String host = a.getString("host");
         int port = a.optInt("port", 443);
         JSONArray arr = new JSONArray();
+        InetAddress addr = resolve(host);
         for (String v : new String[]{"TLSv1", "TLSv1.1", "TLSv1.2", "TLSv1.3"}) {
             JSONObject o = new JSONObject().put("version", v);
             SSLSocket s = null;
             try {
                 Socket raw = new Socket();
-                raw.connect(new InetSocketAddress(host, port), 8000);
+                raw.connect(new InetSocketAddress(addr, port), 8000);
                 raw.setSoTimeout(8000);
                 s = (SSLSocket) looseFactory("TLS").createSocket(raw, host, port, true);
                 setSni(s, host);
@@ -303,7 +415,7 @@ public class Bridge {
         final String host = a.getString("host");
         final int timeout = a.optInt("timeout", 2500);
         JSONArray ps = a.getJSONArray("ports");
-        final InetAddress addr = InetAddress.getByName(host);
+        final InetAddress addr = resolve(host);
         ExecutorService ex = Executors.newFixedThreadPool(32);
         List<Integer> list = new ArrayList<Integer>();
         List<Future<Boolean>> fs = new ArrayList<Future<Boolean>>();
@@ -334,7 +446,7 @@ public class Bridge {
 
     private JSONObject tcp(JSONObject a) throws Exception {
         Socket s = new Socket();
-        s.connect(new InetSocketAddress(a.getString("host"), a.getInt("port")), a.optInt("timeout", 10000));
+        s.connect(new InetSocketAddress(resolve(a.getString("host")), a.getInt("port")), a.optInt("timeout", 10000));
         s.setSoTimeout(a.optInt("timeout", 10000));
         s.getOutputStream().write(Base64.decode(a.optString("data", ""), Base64.DEFAULT));
         s.getOutputStream().flush();
@@ -348,7 +460,7 @@ public class Bridge {
         try {
             s.setSoTimeout(a.optInt("timeout", 4000));
             byte[] q = Base64.decode(a.getString("data"), Base64.DEFAULT);
-            InetAddress addr = InetAddress.getByName(a.getString("host"));
+            InetAddress addr = resolve(a.getString("host"));
             s.send(new DatagramPacket(q, q.length, addr, a.optInt("port", 53)));
             byte[] buf = new byte[4096];
             DatagramPacket p = new DatagramPacket(buf, buf.length);

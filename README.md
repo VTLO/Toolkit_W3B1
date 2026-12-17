@@ -66,6 +66,11 @@ tools/      build scripts
 assets/     banner
 ```
 
+## Changelog
+
+- **1.0.1** — w3bch3ck sync (`2e31f75`, w3bch3ck 1.0.1): checks the platform can't run are reported as *skipped* instead of failed (traceroute on Android or without a `traceroute` binary), DNSSEC lookup times out after 10 s, Android bridge falls back to the device's DNS servers then public resolvers when the system resolver fails (SNI and Host kept on the real name), the PC server survives stray socket errors and explains a busy port.
+- **1.0.0** — first release.
+
 ## Responsible use
 
 For education, defensive security and assessments of targets **you are authorized to test**. Scanning, probing or collecting data on systems or people without permission may be illegal. You are responsible for how you use this toolkit.

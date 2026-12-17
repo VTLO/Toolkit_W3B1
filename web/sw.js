@@ -1,5 +1,5 @@
 /* Offline cache for the app shell (network-first for API calls, cache-first for local files). */
-const CACHE = "vtlo-w3b1-v1";
+const CACHE = "vtlo-w3b1-v2";
 const FILES = ["./", "index.html", "manifest.webmanifest", "css/app.css", "css/vt323.ttf", "icons/icon-192.png",
   "js/data/osint.js", "js/data/mod.js", "js/data/dorks.js", "js/data/lab.js", "js/core.js", "js/fx.js",
   "js/mod-web.js", "js/mod-osint.js", "js/mod-lab.js", "js/mod-shodan.js", "js/mod-gen.js", "js/app.js"];

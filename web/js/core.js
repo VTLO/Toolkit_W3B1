@@ -7,7 +7,7 @@
 (function () {
   "use strict";
   var VT = (window.VT = window.VT || {});
-  VT.version = "1.0.0";
+  VT.version = "1.0.1";
 
   /* ------------------------------------------------------------ storage */
   var PREFIX = "vtw3b1_";
@@ -74,7 +74,7 @@
   window.__vtNative = function (id, b64) {
     var p = pending[id]; if (!p) return; delete pending[id];
     var res; try { res = JSON.parse(VT.b64d(b64)); } catch (e) { res = { error: "bad native response" }; }
-    if (res && res.error && !res.partial) p.reject(new Error(res.error)); else p.resolve(res);
+    if (res && res.error && !res.partial) { var er = new Error(res.error); er.skip = !!res.skipped; p.reject(er); } else p.resolve(res);
   };
   function nativeCall(method, args, timeout) {
     return new Promise(function (resolve, reject) {
@@ -93,7 +93,7 @@
       body: JSON.stringify(args || {}), signal: ctl && ctl.signal
     }).then(function (r) { return r.json(); }).then(function (j) {
       clearTimeout(to);
-      if (j && j.error && !j.partial) throw new Error(j.error);
+      if (j && j.error && !j.partial) { var er = new Error(j.error); er.skip = !!j.skipped; throw er; }
       return j;
     }, function (e) { clearTimeout(to); throw e; });
   }

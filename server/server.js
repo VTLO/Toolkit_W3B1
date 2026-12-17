@@ -21,7 +21,7 @@ const PORT = +(opt("port", process.env.PORT || 8787));
 const LAN = args.includes("--lan") || process.env.LAN === "1";
 const HOST = LAN ? "0.0.0.0" : "127.0.0.1";
 const ROOT = fs.existsSync(path.join(__dirname, "..", "web", "index.html")) ? path.join(__dirname, "..", "web") : path.join(__dirname, "web");
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json",
   ".webmanifest": "application/manifest+json", ".png": "image/png", ".svg": "image/svg+xml", ".ttf": "font/ttf", ".txt": "text/plain; charset=utf-8", ".ico": "image/x-icon" };
 
@@ -128,7 +128,7 @@ function trace(a) {
     if (!/^[a-z0-9.:-]+$/i.test(a.host || "")) return resolve({ error: "invalid host" });
     const win = process.platform === "win32";
     execFile(win ? "tracert" : "traceroute", win ? ["-d", "-w", "800", "-h", "20", a.host] : ["-n", "-q", "1", "-w", "2", "-m", "20", a.host], { timeout: 80000 }, (err, out) => {
-      if (err && !out) return resolve({ error: "traceroute unavailable: " + err.message });
+      if (err && !out) return resolve({ error: "traceroute unavailable: " + (err.code === "ENOENT" ? "no traceroute binary on this system" : err.message), skipped: err.code === "ENOENT" });
       const hops = [];
       out.split(/\r?\n/).forEach((l) => {
         const m = l.match(/^\s*(\d+)\s+(.*)$/); if (!m) return;
@@ -166,6 +166,13 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { "Content-Type": MIME[path.extname(f)] || "application/octet-stream", "Cache-Control": "no-cache" });
     res.end(data);
   });
+});
+// One failing socket must never take the whole scan server down (w3bch3ck 1.0.1).
+process.on("uncaughtException", (e) => console.error("Uncaught:", (e && e.stack) || e));
+process.on("unhandledRejection", (e) => console.error("Unhandled rejection:", (e && e.stack) || e));
+server.on("error", (e) => {
+  console.error("Server failed to start: " + e.message + (e.code === "EADDRINUSE" ? " — port " + PORT + " is busy, try --port " + (PORT + 1) : ""));
+  process.exit(1);
 });
 server.listen(PORT, HOST, () => {
   const url = "http://localhost:" + PORT + "/";

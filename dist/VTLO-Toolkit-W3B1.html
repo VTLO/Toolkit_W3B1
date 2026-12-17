@@ -677,7 +677,7 @@ window.VT_md5=md5;
 (function () {
   "use strict";
   var VT = (window.VT = window.VT || {});
-  VT.version = "1.0.0";
+  VT.version = "1.0.1";
 
   /* ------------------------------------------------------------ storage */
   var PREFIX = "vtw3b1_";
@@ -744,7 +744,7 @@ window.VT_md5=md5;
   window.__vtNative = function (id, b64) {
     var p = pending[id]; if (!p) return; delete pending[id];
     var res; try { res = JSON.parse(VT.b64d(b64)); } catch (e) { res = { error: "bad native response" }; }
-    if (res && res.error && !res.partial) p.reject(new Error(res.error)); else p.resolve(res);
+    if (res && res.error && !res.partial) { var er = new Error(res.error); er.skip = !!res.skipped; p.reject(er); } else p.resolve(res);
   };
   function nativeCall(method, args, timeout) {
     return new Promise(function (resolve, reject) {
@@ -763,7 +763,7 @@ window.VT_md5=md5;
       body: JSON.stringify(args || {}), signal: ctl && ctl.signal
     }).then(function (r) { return r.json(); }).then(function (j) {
       clearTimeout(to);
-      if (j && j.error && !j.partial) throw new Error(j.error);
+      if (j && j.error && !j.partial) { var er = new Error(j.error); er.skip = !!j.skipped; throw er; }
       return j;
     }, function (e) { clearTimeout(to); throw e; });
   }
@@ -1492,6 +1492,17 @@ window.VT_md5=md5;
   function parseHtml(body) { try { return new DOMParser().parseFromString(body || "", "text/html"); } catch (e) { return null; } }
   function abs(base, u) { try { return new URL(u, base).href; } catch (e) { return null; } }
   function skip(msg) { var e = new Error(msg); e.skip = true; return e; }
+  /** Rejects after ms (w3bch3ck 1.0.1: a stuck DoH request must not hang a check). */
+  function within(p, ms, msg) {
+    return new Promise(function (resolve, reject) {
+      var t = setTimeout(function () { reject(new Error(msg || "Timed out")); }, ms);
+      p.then(function (v) { clearTimeout(t); resolve(v); }, function (e) { clearTimeout(t); reject(e); });
+    });
+  }
+  /** Checks this platform cannot run are reported as skipped, not as failures (w3bch3ck 1.0.1). */
+  function isSkip(e) {
+    return !!(e && (e.skip || e.code === "NOBRIDGE" || e.code === "CORS" || /^Not available on Android|traceroute unavailable|not available in the Android app/i.test(e.message || "")));
+  }
   function days(d) { return Math.round((new Date(d) - Date.now()) / 86400000); }
 
   function normalize(input) {
@@ -1614,7 +1625,7 @@ window.VT_md5=md5;
     } },
     { id: "dnssec", g: "dns", t: "DNSSEC", run: function (c) {
       var d = apex(c.domain);
-      return Promise.all([VT.doh(d, "DNSKEY", true), VT.doh(d, "DS", true), VT.doh(d, "A", true)]).then(function (r) {
+      return within(Promise.all([VT.doh(d, "DNSKEY", true), VT.doh(d, "DS", true), VT.doh(d, "A", true)]), 10000, "DNS-over-HTTPS request timed out").then(function (r) {
         var key = (r[0].Answer || []).filter(function (a) { return a.type === 48; }), ds = (r[1].Answer || []).filter(function (a) { return a.type === 43; });
         var sig = (r[2].Answer || []).concat(r[0].Answer || []).filter(function (a) { return a.type === 46; });
         var ok = key.length && ds.length;
@@ -1814,6 +1825,7 @@ window.VT_md5=md5;
       });
     } },
     { id: "trace", g: "net", t: "Traceroute", need: true, run: function (c) {
+      if (VT.mode() === "android") throw skip("Not available in the Android app (no traceroute binary on Android) — run it from the PC server");
       return VT.bridge("trace", { host: c.host }, 90000).then(function (j) {
         return { html: '<ol class="chain">' + (j.hops || []).map(function (h) { return "<li>" + esc(h.ip || "*") + (h.host ? " <small>" + esc(h.host) + "</small>" : "") + (h.ms != null ? ' <small class="muted">' + h.ms + " ms</small>" : "") + "</li>"; }).join("") + "</ol>", raw: j };
       });
@@ -2025,7 +2037,7 @@ window.VT_md5=md5;
         last.results[c.id] = { status: st === "info" ? "ok" : st, raw: r.raw };
         el.className = "card st-" + st; body.innerHTML = r.html;
       }, function (e) {
-        var st = e.skip || e.code === "NOBRIDGE" || e.code === "CORS" ? "skip" : "err";
+        var st = isSkip(e) ? "skip" : "err";
         last.results[c.id] = { status: st, error: e.message };
         el.className = "card st-" + st; body.innerHTML = '<div class="muted">' + esc(e.message || String(e)) + "</div>";
       }).then(function () { done++; summary(); return next(); });
