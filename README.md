@@ -1,1 +1,76 @@
-# Toolkit_W3B1
+<p align="center"><img src="assets/banner.svg" alt="VTLO Toolkit W3B1" width="100%"></p>
+
+# ∇TLO Toolkit W3B1
+
+One universal app — **Android** and **web** — that brings together every function of five VTLO projects:
+
+| Module | From | What it does |
+|---|---|---|
+| **W3bch3ck** | `VTLO/w3bch3ck` | 35 website checks: IP, location, HTTP status, SSL chain, TLS versions, DNS, DNSSEC, TXT, mail security (MX, SPF, DMARC, DKIM, BIMI, MTA-STS, TLS-RPT), headers, graded HTTP security, HSTS + preload, cookies, redirects, robots, sitemap, security.txt, social tags, links, technologies, firewall/WAF, open ports, traceroute, DNS-server blocking, blocklists, WHOIS/RDAP, subdomains, shared hosts, archives, rank, carbon, threats, quality (PageSpeed), features, screenshot. Export JSON / Markdown. |
+| **VTLOsint** | `VTLO/VTLOsint` | 578 tools in 6 phases and 73 sections, search, favourites, recent, CLI install scripts (Termux & PC), "Run in Termux", dork generator, EXIF reader/cleaner. |
+| **Live Lab** | `VTLOsint/mods/VTLOsint_mod` | 344 resources in 19 categories (CyberSudo catalogue), per-site search, Live Lab for text, email, phone, username, domain, IP, image, VIN, BSSID, BTC with live panels (Gravatar, EmailRep, MX, DNS, RDAP, crt.sh, Wayback, ipwho.is, InternetDB, NHTSA…), notes. |
+| **Sh0d_** | `VTLO/VTLOsh0d_` | Shodan API: key check, 127 catalogued dorks in 11 categories, filters (country, city, org, product, OS, port, device), paged search + export, host lookup with InternetDB. |
+| **Generat0r** | `VTLO/VTLOgenerat0r` | Google dork generator: 98 seeds, new-dork synthesis with a learning engine (weighted bandit), auto-check through Google Programmable Search, chaining, export. |
+
+## Downloads
+
+| File | For |
+|---|---|
+| [**VTLO-Toolkit-W3B1.apk**](https://github.com/VTLO/Toolkit_W3B1/raw/main/dist/VTLO-Toolkit-W3B1.apk) | Android 5.0+ — native bridge (TLS, ports, WHOIS, raw DNS), in-app browser with UA picker, Termux integration |
+| [**VTLO-Toolkit-W3B1-web.zip**](https://github.com/VTLO/Toolkit_W3B1/raw/main/dist/VTLO-Toolkit-W3B1-web.zip) | PC (Windows / macOS / Linux) — web app + zero-dependency Node.js bridge server |
+| [**VTLO-Toolkit-W3B1.html**](https://github.com/VTLO/Toolkit_W3B1/raw/main/dist/VTLO-Toolkit-W3B1.html) | Any browser — one self-contained file, works offline (browser mode) |
+
+### Run on PC
+
+```sh
+unzip VTLO-Toolkit-W3B1-web.zip && cd VTLO-Toolkit-W3B1
+./start.sh            # Windows: start.cmd
+# → http://localhost:8787   (options: --port 9000  --open  --lan)
+```
+
+Requires Node.js 16+. The server listens on `127.0.0.1` by default; `--lan` exposes it to your network — only on a network you trust.
+
+## Network modes
+
+The app picks the best mode automatically (badge in the footer):
+
+- **Android** — the APK's Java bridge does raw TLS handshakes, TLS version probes, TCP port scans, WHOIS (port 43) and UDP DNS against filtering resolvers.
+- **Server** — the Node server exposes the same bridge plus traceroute.
+- **Browser** — CORS-friendly public APIs only (DNS-over-HTTPS, RDAP, crt.sh, ipwho.is, InternetDB…). Checks that need a raw socket say so. An optional CORS proxy can be set in Settings.
+
+Optional API keys (Settings, stored locally only): Shodan, Google API key + Programmable Search CX, URLhaus, BuiltWith.
+
+## Interface
+
+Black product-page layout with thin oversized numerals, per-module accent colours, radar hero, animated growth chart, light feature bands and snap cards. Transitions from VTLoBibl3: explode, puzzle, blinds, shutter, concertina, scan, flip, ripple, reveal, fold-down menu. A short bilingual (FR/EN) guide is shown at first launch and can be replayed from **Menu → Launch guide**.
+
+## Build
+
+```sh
+python3 tools/build_web.py   # dist/…-web.zip and dist/….html
+./android/build.sh           # dist/VTLO-Toolkit-W3B1.apk
+```
+
+The APK builds without Gradle, from Ubuntu packages:
+`apt install android-sdk-platform-23 aapt apksigner zipalign dalvik-exchange openjdk-17-jdk-headless`.
+It is signed with `android/vtlo-debug.keystore` (a public debug key, password `android`, alias `vtlo`) so that updates install over earlier builds. Use your own key for a private release.
+
+## Layout
+
+```
+web/        app (vanilla JS PWA, no build step)
+server/     Node bridge server
+android/    WebView shell + Java bridge
+dist/       prebuilt downloads
+tools/      build scripts
+assets/     banner
+```
+
+## Responsible use
+
+For education, defensive security and assessments of targets **you are authorized to test**. Scanning, probing or collecting data on systems or people without permission may be illegal. You are responsible for how you use this toolkit.
+
+## Credits & licence
+
+© VTLO — released under the **GPL-3.0** ([LICENSE](LICENSE)), as required by the VTLOsint_mod data.
+w3bch3ck (MIT, inspired by Web-Check), VTLOgenerat0r (MIT), VTLOsint, VTLOsh0d_, CyberSudo OSINT catalogue, VT323 font (SIL OFL 1.1).

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="VTLO Toolkit W3B1 — website analysis, OSINT, Shodan, dork generator">
+  <defs>
+    <radialGradient id="glow" cx="78%" cy="50%" r="45%">
+      <stop offset="0" stop-color="#2fd6ff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3dff8f" stop-opacity="0"/>
+      <stop offset="1" stop-color="#3dff8f" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".5" stop-color="#2fd6ff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+      <animate attributeName="x1" values="-1;1" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0;2" dur="6s" repeatCount="indefinite"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".05"/>
+    </pattern>
+    <clipPath id="radarClip"><circle cx="940" cy="180" r="150"/></clipPath>
+    <style>
+      .k{font:600 14px 'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:.32em;fill:#e3262b}
+      .t{font:200 84px 'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:-.02em}
+      .s{font:400 18px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#a8b0bb}
+      .m{font:600 13px 'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:.14em}
+      .blip{animation:blip 4s infinite}
+      .b2{animation-delay:1.3s}.b3{animation-delay:2.6s}.b4{animation-delay:.6s}
+      @keyframes blip{0%,100%{opacity:0}8%{opacity:1}40%{opacity:.15}}
+      .in{opacity:0;animation:in .9s forwards}
+      .d1{animation-delay:.15s}.d2{animation-delay:.45s}.d3{animation-delay:.75s}.d4{animation-delay:1.05s}
+      @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+      .scan{animation:scan 5s linear infinite}
+      @keyframes scan{0%{transform:translateY(-20px)}100%{transform:translateY(380px)}}
+      .cur{animation:cur 1s steps(1) infinite}
+      @keyframes cur{50%{opacity:0}}
+    </style>
+  </defs>
+  <rect width="1200" height="360" fill="#000"/>
+  <rect width="1200" height="360" fill="url(#grid)"/>
+  <rect width="1200" height="360" fill="url(#glow)"/>
+  <rect class="scan" x="0" y="0" width="1200" height="2" fill="#2fd6ff" opacity=".18"/>
+
+  <!-- radar -->
+  <g stroke="#2fd6ff" fill="none">
+    <circle cx="940" cy="180" r="150" stroke-opacity=".45"/>
+    <circle cx="940" cy="180" r="112" stroke-opacity=".25"/>
+    <circle cx="940" cy="180" r="74" stroke-opacity=".25"/>
+    <circle cx="940" cy="180" r="36" stroke-opacity=".25"/>
+    <path d="M790 180H1090M940 30V330" stroke-opacity=".18"/>
+    <circle cx="940" cy="180" r="150" stroke-opacity=".8">
+      <animate attributeName="r" values="10;150" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values=".8;0" dur="3s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g clip-path="url(#radarClip)">
+    <path d="M940 180 L1090 180 A150 150 0 0 0 1046 74 Z" fill="url(#sweep)">
+      <animateTransform attributeName="transform" type="rotate" from="0 940 180" to="360 940 180" dur="4s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <circle class="blip" cx="1010" cy="120" r="5" fill="#3dff8f"/>
+  <circle class="blip b2" cx="880" cy="250" r="4" fill="#ff8200"/>
+  <circle class="blip b3" cx="860" cy="130" r="4" fill="#ffb81c"/>
+  <circle class="blip b4" cx="1030" cy="240" r="5" fill="#2f9bef"/>
+  <!-- nabla -->
+  <path d="M916 166h48l-24 40z" fill="none" stroke="#fff" stroke-width="2.5"/>
+
+  <!-- text -->
+  <text class="k in d1" x="64" y="92">VTLO · UNIVERSAL TOOLKIT</text>
+  <text class="t in d2" x="60" y="182" fill="url(#title)">∇TLO W3B1</text>
+  <text class="s in d3" x="64" y="224">Website analysis · OSINT · Live Lab · Shodan · Dork generator</text>
+  <g class="in d4">
+    <text class="m" x="64"  y="286" fill="#2fd6ff">W3BCH3CK</text>
+    <text class="m" x="184" y="286" fill="#2f9bef">OSINT</text>
+    <text class="m" x="264" y="286" fill="#ffb81c">LIVE LAB</text>
+    <text class="m" x="370" y="286" fill="#ff8200">SH0D_</text>
+    <text class="m" x="450" y="286" fill="#3dff8f">GENERAT0R</text>
+    <text class="m" x="64" y="320" fill="#5c6570">ANDROID · WEB · PWA<tspan class="cur" fill="#3dff8f"> _</tspan></text>
+  </g>
+</svg>
