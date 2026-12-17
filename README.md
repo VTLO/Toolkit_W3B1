@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/banner.svg" alt="VTLO Toolkit W3B1" width="100%"></p>
 
-# ∇TLO Toolkit W3B1
+# ∇TLO ToolkitW3B1
 
 One universal app — **Android** and **web** — that brings together every function of five VTLO projects:
 
