@@ -279,6 +279,7 @@
       } }
   ];
   VT.EXT_TOOLS = TOOLS;
+  VT.extParse = function (s) { return parse(s); };
   var GROUPS = [["all", "All"], ["threat", "Threats & leaks"], ["tls", "TLS & web"], ["dns", "DNS"], ["net", "Network"], ["intel", "Intelligence"]];
 
   /* ------------------------------------------------------------ target */

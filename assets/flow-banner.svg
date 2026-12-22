@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="Full pipeline: one target through every module to a zip report">
+<style>.f{font-family:ui-monospace,Menlo,Consolas,monospace}.p{animation:p 2.4s ease-in-out infinite}@keyframes p{0%,100%{opacity:.25}50%{opacity:1}}.s{transform-box:fill-box;transform-origin:center;animation:s 9s linear infinite}@keyframes s{to{transform:rotate(360deg)}}</style>
+<rect width="1200" height="380" fill="#05040a"/>
+<path d="M300 0L-700 380" stroke="#fff" stroke-opacity=".04"/>
+<path d="M330 0L-570 380" stroke="#fff" stroke-opacity=".04"/>
+<path d="M360 0L-440 380" stroke="#fff" stroke-opacity=".04"/>
+<path d="M390 0L-310 380" stroke="#fff" stroke-opacity=".04"/>
+<path d="M420 0L-180 380" stroke="#fff" stroke-opacity=".04"/>
+<path d="M450 0L-50 380" stroke="#fff" stroke-opacity=".04"/>
+<path d="M480 0L80 380" stroke="#fff" stroke-opacity=".04"/>
+<path d="M510 0L210 380" stroke="#fff" stroke-opacity=".04"/>
+<path d="M540 0L340 380" stroke="#fff" stroke-opacity=".04"/>
+<path d="M570 0L470 380" stroke="#fff" stroke-opacity=".04"/>
+<path d="M600 0L600 380" stroke="#fff" stroke-opacity=".04"/>
+<path d="M630 0L730 380" stroke="#fff" stroke-opacity=".04"/>
+<path d="M660 0L860 380" stroke="#fff" stroke-opacity=".04"/>
+<path d="M690 0L990 380" stroke="#fff" stroke-opacity=".04"/>
+<path d="M720 0L1120 380" stroke="#fff" stroke-opacity=".04"/>
+<path d="M750 0L1250 380" stroke="#fff" stroke-opacity=".04"/>
+<path d="M780 0L1380 380" stroke="#fff" stroke-opacity=".04"/>
+<path d="M810 0L1510 380" stroke="#fff" stroke-opacity=".04"/>
+<path d="M840 0L1640 380" stroke="#fff" stroke-opacity=".04"/>
+<path d="M870 0L1770 380" stroke="#fff" stroke-opacity=".04"/>
+<path d="M900 0L1900 380" stroke="#fff" stroke-opacity=".04"/>
+<path d="M470 185C580.0 185 580.0 80 690 80" fill="none" stroke="#2fd6ff" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.4" fill="#2fd6ff"><animateMotion dur="2.2s" begin="-0.00s" repeatCount="indefinite" path="M470 185C580.0 185 580.0 80 690 80"/></circle>
+<circle r="3.4" fill="#2fd6ff"><animateMotion dur="2.2s" begin="-0.73s" repeatCount="indefinite" path="M470 185C580.0 185 580.0 80 690 80"/></circle>
+<circle r="3.4" fill="#2fd6ff"><animateMotion dur="2.2s" begin="-1.46s" repeatCount="indefinite" path="M470 185C580.0 185 580.0 80 690 80"/></circle>
+<path d="M470 185C580.0 185 580.0 185 690 185" fill="none" stroke="#ff3dd0" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.4" fill="#ff3dd0"><animateMotion dur="2.2s" begin="-0.11s" repeatCount="indefinite" path="M470 185C580.0 185 580.0 185 690 185"/></circle>
+<circle r="3.4" fill="#ff3dd0"><animateMotion dur="2.2s" begin="-0.84s" repeatCount="indefinite" path="M470 185C580.0 185 580.0 185 690 185"/></circle>
+<circle r="3.4" fill="#ff3dd0"><animateMotion dur="2.2s" begin="-1.57s" repeatCount="indefinite" path="M470 185C580.0 185 580.0 185 690 185"/></circle>
+<path d="M470 185C580.0 185 580.0 290 690 290" fill="none" stroke="#ffb81c" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.4" fill="#ffb81c"><animateMotion dur="2.2s" begin="-0.22s" repeatCount="indefinite" path="M470 185C580.0 185 580.0 290 690 290"/></circle>
+<circle r="3.4" fill="#ffb81c"><animateMotion dur="2.2s" begin="-0.95s" repeatCount="indefinite" path="M470 185C580.0 185 580.0 290 690 290"/></circle>
+<circle r="3.4" fill="#ffb81c"><animateMotion dur="2.2s" begin="-1.68s" repeatCount="indefinite" path="M470 185C580.0 185 580.0 290 690 290"/></circle>
+<path d="M690 80C800.0 80 800.0 80 910 80" fill="none" stroke="#ff8200" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.4" fill="#ff8200"><animateMotion dur="2.2s" begin="-0.33s" repeatCount="indefinite" path="M690 80C800.0 80 800.0 80 910 80"/></circle>
+<circle r="3.4" fill="#ff8200"><animateMotion dur="2.2s" begin="-1.06s" repeatCount="indefinite" path="M690 80C800.0 80 800.0 80 910 80"/></circle>
+<circle r="3.4" fill="#ff8200"><animateMotion dur="2.2s" begin="-1.79s" repeatCount="indefinite" path="M690 80C800.0 80 800.0 80 910 80"/></circle>
+<path d="M690 185C800.0 185 800.0 185 910 185" fill="none" stroke="#3dff8f" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.4" fill="#3dff8f"><animateMotion dur="2.2s" begin="-0.44s" repeatCount="indefinite" path="M690 185C800.0 185 800.0 185 910 185"/></circle>
+<circle r="3.4" fill="#3dff8f"><animateMotion dur="2.2s" begin="-1.17s" repeatCount="indefinite" path="M690 185C800.0 185 800.0 185 910 185"/></circle>
+<circle r="3.4" fill="#3dff8f"><animateMotion dur="2.2s" begin="-1.90s" repeatCount="indefinite" path="M690 185C800.0 185 800.0 185 910 185"/></circle>
+<path d="M690 290C800.0 290 800.0 290 910 290" fill="none" stroke="#2f9bef" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.4" fill="#2f9bef"><animateMotion dur="2.2s" begin="-0.55s" repeatCount="indefinite" path="M690 290C800.0 290 800.0 290 910 290"/></circle>
+<circle r="3.4" fill="#2f9bef"><animateMotion dur="2.2s" begin="-1.28s" repeatCount="indefinite" path="M690 290C800.0 290 800.0 290 910 290"/></circle>
+<circle r="3.4" fill="#2f9bef"><animateMotion dur="2.2s" begin="-2.01s" repeatCount="indefinite" path="M690 290C800.0 290 800.0 290 910 290"/></circle>
+<path d="M910 80C1020.0 80 1020.0 185 1130 185" fill="none" stroke="#a98bff" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.4" fill="#a98bff"><animateMotion dur="2.2s" begin="-0.66s" repeatCount="indefinite" path="M910 80C1020.0 80 1020.0 185 1130 185"/></circle>
+<circle r="3.4" fill="#a98bff"><animateMotion dur="2.2s" begin="-1.39s" repeatCount="indefinite" path="M910 80C1020.0 80 1020.0 185 1130 185"/></circle>
+<circle r="3.4" fill="#a98bff"><animateMotion dur="2.2s" begin="-2.12s" repeatCount="indefinite" path="M910 80C1020.0 80 1020.0 185 1130 185"/></circle>
+<path d="M910 185C1020.0 185 1020.0 185 1130 185" fill="none" stroke="#a98bff" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.4" fill="#a98bff"><animateMotion dur="2.2s" begin="-0.77s" repeatCount="indefinite" path="M910 185C1020.0 185 1020.0 185 1130 185"/></circle>
+<circle r="3.4" fill="#a98bff"><animateMotion dur="2.2s" begin="-1.50s" repeatCount="indefinite" path="M910 185C1020.0 185 1020.0 185 1130 185"/></circle>
+<circle r="3.4" fill="#a98bff"><animateMotion dur="2.2s" begin="-2.23s" repeatCount="indefinite" path="M910 185C1020.0 185 1020.0 185 1130 185"/></circle>
+<path d="M910 290C1020.0 290 1020.0 185 1130 185" fill="none" stroke="#a98bff" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.4" fill="#a98bff"><animateMotion dur="2.2s" begin="-0.88s" repeatCount="indefinite" path="M910 290C1020.0 290 1020.0 185 1130 185"/></circle>
+<circle r="3.4" fill="#a98bff"><animateMotion dur="2.2s" begin="-1.61s" repeatCount="indefinite" path="M910 290C1020.0 290 1020.0 185 1130 185"/></circle>
+<circle r="3.4" fill="#a98bff"><animateMotion dur="2.2s" begin="-2.34s" repeatCount="indefinite" path="M910 290C1020.0 290 1020.0 185 1130 185"/></circle>
+<circle class="p" style="animation-delay:0.0s" cx="470" cy="185" r="40" fill="#ffffff" fill-opacity=".14"/><circle cx="470" cy="185" r="27" fill="#08090b" stroke="#ffffff" stroke-width="2"/><circle class="s" cx="470" cy="185" r="34" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="46 167"/><text class="f" x="470" y="237" text-anchor="middle" font-size="13" fill="#ffffff">Target</text>
+<circle class="p" style="animation-delay:0.3s" cx="690" cy="80" r="40" fill="#2fd6ff" fill-opacity=".14"/><circle cx="690" cy="80" r="27" fill="#08090b" stroke="#2fd6ff" stroke-width="2"/><circle class="s" cx="690" cy="80" r="34" fill="none" stroke="#2fd6ff" stroke-width="2" stroke-dasharray="46 167"/><text class="f" x="690" y="132" text-anchor="middle" font-size="13" fill="#2fd6ff">w3bch3ck</text>
+<circle class="p" style="animation-delay:0.6s" cx="690" cy="185" r="40" fill="#ff3dd0" fill-opacity=".14"/><circle cx="690" cy="185" r="27" fill="#08090b" stroke="#ff3dd0" stroke-width="2"/><circle class="s" cx="690" cy="185" r="34" fill="none" stroke="#ff3dd0" stroke-width="2" stroke-dasharray="46 167"/><text class="f" x="690" y="237" text-anchor="middle" font-size="13" fill="#ff3dd0">✓T+|ext</text>
+<circle class="p" style="animation-delay:0.9s" cx="690" cy="290" r="40" fill="#ffb81c" fill-opacity=".14"/><circle cx="690" cy="290" r="27" fill="#08090b" stroke="#ffb81c" stroke-width="2"/><circle class="s" cx="690" cy="290" r="34" fill="none" stroke="#ffb81c" stroke-width="2" stroke-dasharray="46 167"/><text class="f" x="690" y="342" text-anchor="middle" font-size="13" fill="#ffb81c">Live Lab</text>
+<circle class="p" style="animation-delay:1.2s" cx="910" cy="80" r="40" fill="#ff8200" fill-opacity=".14"/><circle cx="910" cy="80" r="27" fill="#08090b" stroke="#ff8200" stroke-width="2"/><circle class="s" cx="910" cy="80" r="34" fill="none" stroke="#ff8200" stroke-width="2" stroke-dasharray="46 167"/><text class="f" x="910" y="132" text-anchor="middle" font-size="13" fill="#ff8200">Sh0d_</text>
+<circle class="p" style="animation-delay:1.5s" cx="910" cy="185" r="40" fill="#3dff8f" fill-opacity=".14"/><circle cx="910" cy="185" r="27" fill="#08090b" stroke="#3dff8f" stroke-width="2"/><circle class="s" cx="910" cy="185" r="34" fill="none" stroke="#3dff8f" stroke-width="2" stroke-dasharray="46 167"/><text class="f" x="910" y="237" text-anchor="middle" font-size="13" fill="#3dff8f">Generat0r</text>
+<circle class="p" style="animation-delay:1.8s" cx="910" cy="290" r="40" fill="#2f9bef" fill-opacity=".14"/><circle cx="910" cy="290" r="27" fill="#08090b" stroke="#2f9bef" stroke-width="2"/><circle class="s" cx="910" cy="290" r="34" fill="none" stroke="#2f9bef" stroke-width="2" stroke-dasharray="46 167"/><text class="f" x="910" y="342" text-anchor="middle" font-size="13" fill="#2f9bef">VTLOsint</text>
+<circle class="p" style="animation-delay:2.1s" cx="1130" cy="185" r="40" fill="#a98bff" fill-opacity=".14"/><circle cx="1130" cy="185" r="27" fill="#08090b" stroke="#a98bff" stroke-width="2"/><circle class="s" cx="1130" cy="185" r="34" fill="none" stroke="#a98bff" stroke-width="2" stroke-dasharray="46 167"/><text class="f" x="1130" y="237" text-anchor="middle" font-size="13" fill="#a98bff">Report .zip</text>
+<text class="f" x="48" y="150" font-size="13" letter-spacing="5" fill="#a98bff">TOOLKIT W3B1</text><text class="f" x="44" y="208" font-size="46" font-weight="700" fill="#fff">Run</text><text class="f" x="44" y="256" font-size="46" font-weight="700" fill="#a98bff">everything</text><text class="f" x="48" y="292" font-size="14" fill="#8d9098">one target · one report</text></svg>

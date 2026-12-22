@@ -68,7 +68,7 @@
     document.body.insertAdjacentHTML("afterbegin",
       '<header class="top" id="top"><a class="logo" href="#/">∇TLO <b>W3B1</b></a><nav class="nav">' +
       MODS.map(function (m) { return '<a href="#/' + m.r + '" data-r="' + m.r + '">' + esc(m.name) + "</a>"; }).join("") +
-      '<a href="#/settings" data-r="settings">Settings</a></nav><button class="menu-btn" id="menuBtn">Menu</button></header>' +
+      '<a href="#/flow" data-r="flow">▶ Pipeline</a><a href="#/settings" data-r="settings">Settings</a></nav><button class="menu-btn" id="menuBtn">Menu</button></header>' +
       '<div class="fold" id="fold"><div class="fold-p"><button class="x" id="foldX" aria-label="Close">✕</button><div id="foldL"></div></div></div>');
     var top = VT.$("#top");
     window.addEventListener("scroll", function () { top.classList.toggle("solid", window.scrollY > 30); }, { passive: true });
@@ -77,7 +77,7 @@
     document.body.insertAdjacentHTML("beforeend", footer());
   }
   function openMenu() {
-    var items = [["#/", "Home", "Product overview", "#fff"]].concat(MODS.map(function (m) { return ["#/" + m.r, m.name, m.t, m.c]; }))
+    var items = [["#/", "Home", "Product overview", "#fff"], ["#/flow", "▶ Full pipeline", "One target through every module, .zip report", "#a98bff"]].concat(MODS.map(function (m) { return ["#/" + m.r, m.name, m.t, m.c]; }))
       .concat([["#/notes", "Notes", "Investigation notes", "#aaa"], ["#/favs", "Favourites & recent", "Saved tools and links", "#ffb81c"], ["#/settings", "Settings", "Bridge, API keys, privacy", "#aaa"], ["#/downloads", "Downloads", "APK · PC · single file", "#3e6ae1"]]);
     VT.$("#foldL").innerHTML = items.map(function (x, i) {
       return '<a href="' + x[0] + '" style="animation-delay:' + i * 0.05 + 's"><i style="background:' + x[3] + '"></i><span>' + esc(x[1]) + "<small>" + esc(x[2]) + "</small></span></a>";
@@ -108,7 +108,7 @@
     var h = '<section class="hero"><canvas class="radar" data-color="#2fd6ff"></canvas>' +
       '<div class="kicker rv">∇TLO · Toolkit W3B1</div><h1 class="rv">Detect the unseen</h1>' +
       '<p class="sub rv">Five recon &amp; OSINT tools and the ✓T+|ext extension, one app. Scan a website, run an investigation, query Shodan and generate dorks — on Android and on any PC.</p>' +
-      '<div class="ctas rv"><a class="btn" href="#/web">Start a scan</a><a class="btn ghost" href="#/downloads">Download the app</a></div>' +
+      '<div class="ctas rv"><a class="btn" href="#/flow">▶ Run everything</a><a class="btn ghost" href="#/web">Start a scan</a><a class="btn ghost" href="#/downloads">Download the app</a></div>' +
       '<div class="device"><div class="scr"><div class="lg">∇TLO <b>W3B1</b></div><div class="sweep"></div>' +
       [62, 68, 74, 80, 86].map(function (t, i) { return '<i style="top:' + t + "%;right:" + (12 + i * 9) + "%;animation-delay:" + i * 0.3 + 's"></i>'; }).join("") + "</div></div>" +
       '<span class="hint">scroll ↓</span></section>' +
@@ -216,6 +216,7 @@
       ["🔶", "3 · VTLOsh0d_", "Le cheat-sheet Shodan complet contre l'API officielle, avec votre clé, des filtres et un navigateur à User-Agent configurable."],
       ["⚡", "4 · VTLOgenerat0r", "Générez des dorks Google ciblés, vérifiez ceux qui répondent, enchaînez les pistes ; le moteur apprend ce qui fonctionne."],
       ["🧩", "5 · ✓T+|ext", "Une seule cible, 19 outils de recherche : fuites, réputation, TLS, DNS, réseau. Résultats en direct quand c'est possible, lien direct vers chaque outil, rapport exportable."],
+      ["▶", "Pipeline complet", "Menu → Full pipeline : un domaine, une URL ou une IP passe dans tous les modules, avec animation en direct, résultats complets et rapport .zip."],
       ["🔌", "Pont réseau", "Dans l'APK (ou avec le serveur local sur PC), un pont natif contourne les limites du navigateur : sockets TLS, scan de ports, WHOIS, DNS UDP. Prêt ?"]],
     en: [["📡", "∇TLO <span class='ac'>W3B1</span>", "Five recon and OSINT tools plus the ✓T+|ext extension in a single app, on Android and on PC.", "⚠ Only on targets you are authorized to assess."],
       ["🛰", "1 · w3bch3ck", "Enter an address: DNS, certificate, headers, cookies, ports, tech stack, mail, reputation… results arrive card by card."],
@@ -223,6 +224,7 @@
       ["🔶", "3 · VTLOsh0d_", "The full Shodan cheat-sheet against the official API, with your key, filters and a browser with configurable User-Agent."],
       ["⚡", "4 · VTLOgenerat0r", "Generate targeted Google dorks, check which ones answer, chain the leads; the engine learns what works."],
       ["🧩", "5 · ✓T+|ext", "One target, 19 research tools: leaks, reputation, TLS, DNS, network. Live results where possible, a direct link to each tool, one exportable report."],
+      ["▶", "Full pipeline", "Menu → Full pipeline: one domain, URL or IP goes through every module, with a live view, full results and a .zip report."],
       ["🔌", "Network bridge", "In the APK (or with the local server on PC) a native bridge lifts browser limits: TLS sockets, port scans, WHOIS, UDP DNS. Ready?"]]
   };
   VT.guide = function () {

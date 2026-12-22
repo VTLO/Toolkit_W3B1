@@ -333,3 +333,15 @@ table.exif td{padding:5px 8px;border-bottom:1px solid var(--line);font-size:12.5
 .guide .dots i.on{background:#fff;width:22px;border-radius:4px}
 .guide .lang{position:absolute;top:18px;right:18px}
 @media (max-width:640px){.it{flex-wrap:wrap}.it .a{width:100%;justify-content:flex-start}.bigsearch{flex-direction:column}.bigsearch .btn{min-height:46px}.hero .ctas .btn{min-width:0;flex:1}}
+
+/* ---------------------------------------------------------------- full pipeline */
+.flow-cv{display:block;width:100%;height:430px;border:1px solid var(--line);border-radius:10px;background:radial-gradient(ellipse at 50% 30%,#12101f,#030304 70%);margin:8px 0 12px}
+@media (max-width:743px){.flow-cv{height:600px}}
+.flog{font:11px/1.6 var(--mono);color:var(--mut);min-height:126px;background:#08090b;border:1px solid var(--line);border-radius:8px;padding:10px;margin:0;overflow:hidden;white-space:pre;text-overflow:ellipsis}
+.fstage{margin-top:16px;border-left:3px solid var(--sc);padding-left:10px}
+.fstage>summary{cursor:pointer;padding:10px 0;font-size:16px}
+.fstage .card{animation:none;min-width:0}
+.fstage .card-b{max-height:420px;overflow:auto}
+.flinks{padding-left:18px;margin:6px 0;word-break:break-word}
+.flinks small{color:var(--mut)}
+.btn[hidden]{display:none}

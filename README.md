@@ -13,6 +13,21 @@ One universal app — **Android** and **web** — that brings together every fun
 | **Generat0r** | `VTLO/VTLOgenerat0r` | Google dork generator: 98 seeds, new-dork synthesis with a learning engine (weighted bandit), auto-check through Google Programmable Search, chaining, export. |
 | **✓T+\|ext** | built-in extension | One target (domain, URL, IP or e-mail), 19 external research tools, a direct link to each, JSON / Markdown report. |
 
+## ▶ Full pipeline
+
+<p align="center"><img src="assets/flow-banner.svg" alt="Full pipeline — one target through every module" width="100%"></p>
+
+**Menu → Full pipeline** takes one domain, URL or IP address that you own or are authorized to assess, and runs it through every module:
+
+| Stage | What happens |
+|---|---|
+| w3bch3ck, ✓T+\|ext, Live Lab | Checks and queries run live |
+| Sh0d_ | With your key, a result count for every catalogued dork scoped to the target (no query credits); otherwise links |
+| Generat0r, VTLOsint | Dorks and catalogue tools turned into links (search prefilled where the site allows it); nothing is opened or queried |
+| Report | Points to review, then a `.zip` with an HTML report, JSON results and link lists |
+
+E-mail addresses, phone numbers and usernames are not accepted here: chaining every lookup on a person would build a profile of them. Keys are removed from the export. Keep the app open while it runs.
+
 ## ✓T+|ext
 
 <p align="center"><img src="assets/ext-banner.svg" alt="✓T+|ext — one target, nineteen tools" width="100%"></p>
@@ -97,6 +112,7 @@ assets/     banner
 
 ## Changelog
 
+- **1.2.0** — full pipeline: one target through every module, live pipeline view, `.zip` report.
 - **1.1.0** — new ✓T+|ext extension (19 external research tools on one target).
 - **1.0.1** — w3bch3ck sync (`2e31f75`, w3bch3ck 1.0.1): checks the platform can't run are reported as *skipped* instead of failed (traceroute on Android or without a `traceroute` binary), DNSSEC lookup times out after 10 s, Android bridge falls back to the device's DNS servers then public resolvers when the system resolver fails (SNI and Host kept on the real name), the PC server survives stray socket errors and explains a busy port.
 - **1.0.0** — first release.

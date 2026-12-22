@@ -7,7 +7,7 @@
 (function () {
   "use strict";
   var VT = (window.VT = window.VT || {});
-  VT.version = "1.1.0";
+  VT.version = "1.2.0";
 
   /* ------------------------------------------------------------ storage */
   var PREFIX = "vtw3b1_";

@@ -21,7 +21,7 @@ const PORT = +(opt("port", process.env.PORT || 8787));
 const LAN = args.includes("--lan") || process.env.LAN === "1";
 const HOST = LAN ? "0.0.0.0" : "127.0.0.1";
 const ROOT = fs.existsSync(path.join(__dirname, "..", "web", "index.html")) ? path.join(__dirname, "..", "web") : path.join(__dirname, "web");
-const VERSION = "1.1.0";
+const VERSION = "1.2.0";
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json",
   ".webmanifest": "application/manifest+json", ".png": "image/png", ".svg": "image/svg+xml", ".ttf": "font/ttf", ".txt": "text/plain; charset=utf-8", ".ico": "image/x-icon" };
 
