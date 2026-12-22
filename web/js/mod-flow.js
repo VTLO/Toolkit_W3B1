@@ -285,7 +285,7 @@
   function reportHtml(r) {
     return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
       "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; img-src https: data:\">" +
-      "<title>W3B1 report — " + esc(r.target) + "</title><style>body{background:#08090b;color:#eee;font:14px/1.5 system-ui,sans-serif;max-width:900px;margin:0 auto;padding:20px}a{color:#6fd8ff}pre{white-space:pre-wrap;word-break:break-word;background:#121317;padding:10px}h2{border-bottom:2px solid;padding-bottom:4px;margin-top:34px}article{border-left:3px solid #555;padding:2px 12px;margin:12px 0}.ok{border-color:#3ddc84}.warn{border-color:#ffb81c}.bad{border-color:#ff4d4f}.kv>div{display:flex;gap:12px;border-bottom:1px solid #222;padding:4px 0}.kv span:first-child{flex:0 0 34%;color:#999}.kv span:last-child{white-space:pre-wrap;word-break:break-word}small{color:#999}img{max-width:100%}li{word-break:break-word}</style></head><body>" +
+      "<title>W3B1 report — " + esc(r.target) + "</title><style>body{background:#08090b;color:#eee;font:14px/1.5 system-ui,sans-serif;max-width:900px;margin:0 auto;padding:20px}a{color:#6fd8ff}pre{white-space:pre-wrap;word-break:break-word;background:#121317;padding:10px}h2{border-bottom:2px solid;padding-bottom:4px;margin-top:34px}article{border-left:3px solid #555;padding:2px 12px;margin:12px 0}.ok{border-color:#3ddc84}.warn{border-color:#ffb81c}.bad{border-color:#ff4d4f}.kv>div{display:flex;gap:12px;border-bottom:1px solid #222;padding:4px 0}.kv span:first-child{flex:0 0 34%;color:#999}.kv span:last-child{white-space:pre-wrap;word-break:break-word}small{color:#999}img{max-width:100%}li{word-break:break-word}" + VT.WARN_CSS + "</style></head><body>" + VT.warnHtml +
       "<h1>∇TLO Toolkit W3B1 — " + esc(r.target) + "</h1><p><small>" + esc(r.date) + " · mode " + esc(r.mode) + (r.cancel ? " · stopped before the end" : "") + ". Use only with authorization.</small></p>" +
       r.stages.map(function (s) {
         return '<h2 style="color:' + s.def.c + '">' + esc(s.def.n) + "</h2>" + (s.items.length ? s.items.map(function (i) { return '<article class="' + i.status + '"><h3>' + esc(i.title) + " <small>" + i.status.toUpperCase() + "</small></h3>" + staticHtml(i.html) + "</article>"; }).join("") : "<p><small>Not run.</small></p>");
@@ -370,7 +370,7 @@
       VT.$("#flog").innerHTML = r.log.slice(-7).map(function (l) { return '<span style="color:' + l.c + '">▸</span> ' + esc(l.t) + ' <span style="color:' + (STATUS_C[l.s] || "#fff") + '">' + l.s + "</span>"; }).join("\n");
       if (!r.finished) return setTimeout(tick, 300);
       VT.$("#fstop").hidden = true; VT.$("#fzip").hidden = false; VT.$("#fgo").disabled = false;
-      res.innerHTML = r.stages.slice().reverse().map(function (s) {
+      res.innerHTML = VT.warnHtml + r.stages.slice().reverse().map(function (s) {
         return '<details class="fstage" style="--sc:' + s.def.c + '"' + (s.def.id === "osint" || s.def.id === "dorks" || s.def.id === "shodan" ? "" : " open") + "><summary><b>" + esc(s.def.n) + "</b> <small>" + esc(s.def.d) + " · " + s.done + " result(s)</small></summary>" +
           '<div class="grid cards">' + s.items.map(function (i) { return '<div class="card st-' + (i.status === "link" ? "info" : i.status) + '"><div class="card-h"><span class="dot"></span><h3>' + esc(i.title) + '</h3></div><div class="card-b">' + i.html + "</div></div>"; }).join("") + "</div></details>";
       }).join("");

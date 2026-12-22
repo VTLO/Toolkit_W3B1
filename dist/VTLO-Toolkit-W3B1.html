@@ -689,7 +689,7 @@ window.VT_md5=md5;
 (function () {
   "use strict";
   var VT = (window.VT = window.VT || {});
-  VT.version = "1.2.0";
+  VT.version = "1.2.1";
 
   /* ------------------------------------------------------------ storage */
   var PREFIX = "vtw3b1_";
@@ -1059,6 +1059,40 @@ window.VT_md5=md5;
 
   window.addEventListener("hashchange", VT.render);
   window.addEventListener("keydown", function (e) { if (e.key === "Escape") VT.closeModal(); });
+})();
+
+</script>
+<script>
+/* Responsible-use banner: blinks for 3 s at every launch, and heads the pipeline results and reports. */
+(function () {
+  "use strict";
+  var VT = window.VT;
+  var TRI = '<svg class="ws tri" viewBox="0 0 64 58" aria-hidden="true"><path d="M27 5q5-8 10 0l25 43q4 8-5 8H7q-9 0-5-8z" fill="#fdc100" stroke="#000" stroke-width="3.5" stroke-linejoin="round"/><path d="M27.5 18.5q4.500-6 9 0l-2 18q-2.500 4-5 0z" fill="#de3445"/><circle cx="32" cy="46" r="3.6" fill="#de3445"/></svg>';
+  var DOT = '<svg class="ws dot" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#e84c3d" stroke-width="5" stroke-dasharray="1 2.4" opacity=".75"/><circle cx="32" cy="32" r="24" fill="#e84c3d"/><path d="M28.5 17h7l-1.2 21h-4.600z" fill="#fff"/><path d="M29 41h6v6h-6z" fill="#fff"/></svg>';
+  var BODY = "<h2>Responsible use</h2>" +
+    "<p>For education, defensive security and assessments of targets you are authorized to test. Scanning, probing or collecting data on systems or people without permission may be illegal. You are responsible for how you use this toolkit.</p>" +
+    "<h3>Credits &amp; licence</h3>" +
+    "<p>VTLO - released under the GPL-3.0 (LICENSE), as required by the VTLOsint_mod data. w3bch3ck (MIT, inspired by Web-Check), VTLOgenerator (MIT), VTLOsint, VTLOsh0d_, CyberSudo OSINT catalogue, VT323 font (SIL OFL 1.1).</p>";
+  VT.WARN_CSS = ".warnbox{border:2px solid #ff2b2b;border-radius:12px;background:#140607;color:#f4eaea;padding:14px 16px;margin:12px 0;box-shadow:0 0 6px #ff2b2b,0 0 22px rgba(255,43,43,.65),inset 0 0 18px rgba(255,43,43,.28);text-align:left}" +
+    ".warnbox .wh{display:flex;justify-content:space-between;align-items:center}.warnbox .ws{width:52px;height:52px;flex:none}" +
+    ".warnbox h2{margin:0;padding:0;border:0;font-size:20px;text-transform:uppercase;letter-spacing:.06em;color:#ff5a4d;text-align:center}" +
+    ".warnbox h3{margin:10px 0 2px;font-size:13px;color:#fdc100}.warnbox p{margin:6px 0;font-size:13px;line-height:1.5}";
+  var blocks = BODY.split("</h2>");
+  VT.warnHtml = '<div class="warnbox" role="note"><div class="wh">' + TRI + blocks[0] + "</h2>" + DOT + "</div>" + blocks[1] + "</div>";
+
+  var css = document.createElement("style");
+  /* About 1.7 flashes a second: under the 3 per second limit for photosensitive viewers. */
+  css.textContent = VT.WARN_CSS +
+    "#warnsplash{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.93);display:flex;padding:16px;overflow:auto}" +
+    "#warnsplash .warnbox{margin:auto;max-width:560px;animation:wblink .6s ease-in-out 5}" +
+    "@keyframes wblink{50%{opacity:.3;box-shadow:0 0 2px #ff2b2b}}" +
+    "@media (prefers-reduced-motion:reduce){#warnsplash .warnbox{animation:none}}";
+  document.head.appendChild(css);
+  var s = document.createElement("div");
+  s.id = "warnsplash"; s.setAttribute("role", "alertdialog"); s.setAttribute("aria-label", "Responsible use");
+  s.innerHTML = VT.warnHtml;
+  document.body.appendChild(s);
+  setTimeout(function () { s.remove(); }, 3000);
 })();
 
 </script>
@@ -3425,7 +3459,7 @@ window.VT_md5=md5;
   function reportHtml(r) {
     return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
       "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; img-src https: data:\">" +
-      "<title>W3B1 report — " + esc(r.target) + "</title><style>body{background:#08090b;color:#eee;font:14px/1.5 system-ui,sans-serif;max-width:900px;margin:0 auto;padding:20px}a{color:#6fd8ff}pre{white-space:pre-wrap;word-break:break-word;background:#121317;padding:10px}h2{border-bottom:2px solid;padding-bottom:4px;margin-top:34px}article{border-left:3px solid #555;padding:2px 12px;margin:12px 0}.ok{border-color:#3ddc84}.warn{border-color:#ffb81c}.bad{border-color:#ff4d4f}.kv>div{display:flex;gap:12px;border-bottom:1px solid #222;padding:4px 0}.kv span:first-child{flex:0 0 34%;color:#999}.kv span:last-child{white-space:pre-wrap;word-break:break-word}small{color:#999}img{max-width:100%}li{word-break:break-word}</style></head><body>" +
+      "<title>W3B1 report — " + esc(r.target) + "</title><style>body{background:#08090b;color:#eee;font:14px/1.5 system-ui,sans-serif;max-width:900px;margin:0 auto;padding:20px}a{color:#6fd8ff}pre{white-space:pre-wrap;word-break:break-word;background:#121317;padding:10px}h2{border-bottom:2px solid;padding-bottom:4px;margin-top:34px}article{border-left:3px solid #555;padding:2px 12px;margin:12px 0}.ok{border-color:#3ddc84}.warn{border-color:#ffb81c}.bad{border-color:#ff4d4f}.kv>div{display:flex;gap:12px;border-bottom:1px solid #222;padding:4px 0}.kv span:first-child{flex:0 0 34%;color:#999}.kv span:last-child{white-space:pre-wrap;word-break:break-word}small{color:#999}img{max-width:100%}li{word-break:break-word}" + VT.WARN_CSS + "</style></head><body>" + VT.warnHtml +
       "<h1>∇TLO Toolkit W3B1 — " + esc(r.target) + "</h1><p><small>" + esc(r.date) + " · mode " + esc(r.mode) + (r.cancel ? " · stopped before the end" : "") + ". Use only with authorization.</small></p>" +
       r.stages.map(function (s) {
         return '<h2 style="color:' + s.def.c + '">' + esc(s.def.n) + "</h2>" + (s.items.length ? s.items.map(function (i) { return '<article class="' + i.status + '"><h3>' + esc(i.title) + " <small>" + i.status.toUpperCase() + "</small></h3>" + staticHtml(i.html) + "</article>"; }).join("") : "<p><small>Not run.</small></p>");
@@ -3510,7 +3544,7 @@ window.VT_md5=md5;
       VT.$("#flog").innerHTML = r.log.slice(-7).map(function (l) { return '<span style="color:' + l.c + '">▸</span> ' + esc(l.t) + ' <span style="color:' + (STATUS_C[l.s] || "#fff") + '">' + l.s + "</span>"; }).join("\n");
       if (!r.finished) return setTimeout(tick, 300);
       VT.$("#fstop").hidden = true; VT.$("#fzip").hidden = false; VT.$("#fgo").disabled = false;
-      res.innerHTML = r.stages.slice().reverse().map(function (s) {
+      res.innerHTML = VT.warnHtml + r.stages.slice().reverse().map(function (s) {
         return '<details class="fstage" style="--sc:' + s.def.c + '"' + (s.def.id === "osint" || s.def.id === "dorks" || s.def.id === "shodan" ? "" : " open") + "><summary><b>" + esc(s.def.n) + "</b> <small>" + esc(s.def.d) + " · " + s.done + " result(s)</small></summary>" +
           '<div class="grid cards">' + s.items.map(function (i) { return '<div class="card st-' + (i.status === "link" ? "info" : i.status) + '"><div class="card-h"><span class="dot"></span><h3>' + esc(i.title) + '</h3></div><div class="card-b">' + i.html + "</div></div>"; }).join("") + "</div></details>";
       }).join("");

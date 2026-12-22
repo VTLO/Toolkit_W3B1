@@ -112,6 +112,7 @@ assets/     banner
 
 ## Changelog
 
+- **1.2.1** — responsible-use warning: blinks for 3 s at launch, heads the pipeline results and report.
 - **1.2.0** — full pipeline: one target through every module, live pipeline view, `.zip` report.
 - **1.1.0** — new ✓T+|ext extension (19 external research tools on one target).
 - **1.0.1** — w3bch3ck sync (`2e31f75`, w3bch3ck 1.0.1): checks the platform can't run are reported as *skipped* instead of failed (traceroute on Android or without a `traceroute` binary), DNSSEC lookup times out after 10 s, Android bridge falls back to the device's DNS servers then public resolvers when the system resolver fails (SNI and Host kept on the real name), the PC server survives stray socket errors and explains a busy port.
