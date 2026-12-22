@@ -1,7 +1,7 @@
 {
   "name": "VTLO Toolkit W3B1",
   "short_name": "W3B1",
-  "description": "Website scan, OSINT pipeline, Live Lab, Shodan dorks and Google dork engine.",
+  "description": "Website scan, OSINT pipeline, Live Lab, Shodan dorks Google dork engine and the ✓T+|ext research extension.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

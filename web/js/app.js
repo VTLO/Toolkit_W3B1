@@ -57,6 +57,9 @@
       big: function (c) { return c.sdorks; }, unit: "dorks", f: [["server", "11 categories", "Exposed services, ICS, NAS, webcams, printers, network gear, smart home…"], ["gear", "Composable filters", "Combine any dork with geo, org, product, OS, port and device type."], ["eye", "Open & inspect", "Banners, hostnames, org; open any finding with the UA you choose."]] },
     { r: "dorks", n: "05", name: "VTLOgenerat0r", c: "#3dff8f", art: "terminal", fx: "accordion", t: "Dorks that learn what works.", p: "Targeted Google dorks for authorized bug bounty and pentests: auto-check with the official Programmable Search API, chain from hits, and a feedback-weighted engine that invents new dorks.",
       big: function (c) { return c.gdorks; }, unit: "seed dorks", f: [["bolt", "Auto-check", "Marks the dorks that really return results (your own API key)."], ["chain", "Chaining", "Follow-up dorks scoped to the subdomain, bucket or parameter found."], ["spark", "Generative engine", "Online bandit weighting by observed hit rate; deduplicated and stored."]] }
+,
+    { r: "ext", n: "06", name: "✓T+|ext", c: "#ff3dd0", art: "circuit", fx: "exploded", t: "One target. Nineteen tools.", p: "Hudson Rock, VirusTotal, URLScan, Shodan, Censys, SSL Labs, Observatory, DNS and WHOIS tools and more, run together from one field, with a link to each and one report.",
+      big: function () { return VT.EXT_TOOLS.length; }, unit: "tools", f: [["shield", "Threats & leaks", "Infostealer counts, antivirus verdicts, public scans and DNS blacklists."], ["globe", "DNS, network & TLS", "Records, propagation, ASN, exposed ports, certificate and header grades."], ["doc", "One report", "Copy every link, or export the results as JSON or Markdown."]] }
   ];
   VT.MODS = MODS;
 
@@ -88,7 +91,7 @@
   }
   function footer() {
     var acc = [
-      ["About", "VTLO Toolkit W3B1 merges five VTLO tools — w3bch3ck, VTLOsint, VTLOsint_mod, VTLOsh0d_ and VTLOgenerat0r — into one universal app for Android and the web. Everything runs on your device; API keys stay in local storage." + wave(6)],
+      ["About", "VTLO Toolkit W3B1 merges five VTLO tools — w3bch3ck, VTLOsint, VTLOsint_mod, VTLOsh0d_ and VTLOgenerat0r — plus the ✓T+|ext extension (19 external research tools) into one universal app for Android and the web. Everything runs on your device; API keys stay in local storage." + wave(6)],
       ["Responsible use", "Use only on targets you own or are explicitly authorized to assess (bug bounty scope, signed pentest, your own infrastructure). Respect the law and the privacy of individuals. OSINT about private persons is subject to data-protection rules (GDPR)."],
       ["Network modes", "<b>Android</b>: native bridge — raw HTTP without CORS, TLS handshakes, TCP port scans, UDP DNS, WHOIS.<br><b>Local server</b>: <code>node server/server.js</code> serves the app and the same bridge on your PC.<br><b>Browser</b>: public CORS-friendly APIs only (DoH, RDAP, crt.sh, InternetDB…)."],
       ["Privacy", "No analytics, no account. Shodan, Google and other keys are sent only to their own API hosts. Private mode stops recording recent links."],
@@ -104,7 +107,7 @@
     var cum = 0, pts = [["0", 0]].concat(o.phases.map(function (ph) { cum += o.sections.filter(function (s) { return s.phase === ph.id; }).reduce(function (a, s) { return a + s.tools.length; }, 0); return ["P" + ph.id, cum]; }));
     var h = '<section class="hero"><canvas class="radar" data-color="#2fd6ff"></canvas>' +
       '<div class="kicker rv">∇TLO · Toolkit W3B1</div><h1 class="rv">Detect the unseen</h1>' +
-      '<p class="sub rv">Five recon &amp; OSINT tools, one app. Scan a website, run an investigation, query Shodan and generate dorks — on Android and on any PC.</p>' +
+      '<p class="sub rv">Five recon &amp; OSINT tools and the ✓T+|ext extension, one app. Scan a website, run an investigation, query Shodan and generate dorks — on Android and on any PC.</p>' +
       '<div class="ctas rv"><a class="btn" href="#/web">Start a scan</a><a class="btn ghost" href="#/downloads">Download the app</a></div>' +
       '<div class="device"><div class="scr"><div class="lg">∇TLO <b>W3B1</b></div><div class="sweep"></div>' +
       [62, 68, 74, 80, 86].map(function (t, i) { return '<i style="top:' + t + "%;right:" + (12 + i * 9) + "%;animation-delay:" + i * 0.3 + 's"></i>'; }).join("") + "</div></div>" +
@@ -173,14 +176,16 @@
       "</div>" +
       '<div class="panel"><h3>API keys <small class="muted">(stored locally, sent only to their own API host)</small></h3>' +
       f("shodanKey", "Shodan API key", "", "password") + f("gcpKey", "Google API key (PageSpeed, Safe Browsing, Programmable Search)", "", "password") + f("cseCx", "Programmable Search engine ID (cx)", "") +
-      f("urlhausKey", "URLhaus Auth-Key", "", "password") + f("builtwithKey", "BuiltWith API key", "", "password") + "</div>" +
+      f("urlhausKey", "URLhaus Auth-Key", "", "password") + f("builtwithKey", "BuiltWith API key", "", "password") +
+      f("vtKey", "VirusTotal API key (✓T+|ext)", "", "password") + f("dnsdumpsterKey", "DNSDumpster API key (✓T+|ext)", "", "password") +
+      f("cfRadarToken", "Cloudflare API token, Radar read (✓T+|ext)", "", "password") + f("ssllabsEmail", "SSL Labs registered API e-mail (✓T+|ext)", "", "email") + "</div>" +
       '<div class="panel"><h3>Privacy &amp; display</h3><label class="chk"><input type="checkbox" id="s_private"' + (C["private"] ? " checked" : "") + "> Private mode (don't record recent links)</label><br>" +
       '<label class="chk"><input type="checkbox" id="s_noShot"' + (C.noShot ? " checked" : "") + "> Disable screenshot service in w3bch3ck</label><br>" +
       '<label class="chk"><input type="checkbox" id="s_lighthouse"' + (C.lighthouse !== false ? " checked" : "") + "> Run Lighthouse in scans</label></div>" +
       '<div class="row"><button class="btn" id="sSave">Save</button><button class="btn ghost" id="sTest">Test bridge</button><button class="btn ghost" id="sExport">Export data</button><button class="btn ghost" id="sImport">Import data</button><button class="btn red" id="sWipe">Wipe all local data</button></div><div id="sOut"></div></div>';
     VT.setView(h, "#aaa");
     VT.$("#sSave").onclick = function () {
-      ["server", "corsProxy", "uaCustom", "shodanKey", "gcpKey", "cseCx", "urlhausKey", "builtwithKey"].forEach(function (k) { var e = VT.$("#s_" + k); if (e) VT.cfg[k] = e.value.trim(); });
+      ["server", "corsProxy", "uaCustom", "shodanKey", "gcpKey", "cseCx", "urlhausKey", "builtwithKey", "vtKey", "dnsdumpsterKey", "cfRadarToken", "ssllabsEmail"].forEach(function (k) { var e = VT.$("#s_" + k); if (e) VT.cfg[k] = e.value.trim(); });
       ["doh", "ua", "linkMode"].forEach(function (k) { var e = VT.$("#s_" + k); if (e) VT.cfg[k] = e.value; });
       ["private", "noShot", "lighthouse"].forEach(function (k) { VT.cfg[k] = VT.$("#s_" + k).checked; });
       VT.saveCfg(); VT.toast("Saved"); VT.detectServer().then(VT.render);
@@ -205,17 +210,19 @@
 
   /* ------------------------------------------------------------ onboarding guide (FR / EN) */
   var SLIDES = {
-    fr: [["📡", "∇TLO <span class='ac'>W3B1</span>", "Cinq outils de reconnaissance et d'OSINT réunis dans une seule application, sur Android et sur PC.", "⚠ Uniquement sur des cibles que vous êtes autorisé à étudier."],
+    fr: [["📡", "∇TLO <span class='ac'>W3B1</span>", "Cinq outils de reconnaissance et d'OSINT, plus l'extension ✓T+|ext, réunis dans une seule application, sur Android et sur PC.", "⚠ Uniquement sur des cibles que vous êtes autorisé à étudier."],
       ["🛰", "1 · w3bch3ck", "Saisissez une adresse : DNS, certificat, en-têtes, cookies, ports, technologies, mail, réputation… " + "les résultats arrivent carte par carte."],
       ["🌐", "2 · VTLOsint & Live Lab", "Six phases d'enquête, des centaines d'outils, un générateur de dorks, un lecteur EXIF et des requêtes en direct (DNS, RDAP, IP, VIN, Wi-Fi…)."],
       ["🔶", "3 · VTLOsh0d_", "Le cheat-sheet Shodan complet contre l'API officielle, avec votre clé, des filtres et un navigateur à User-Agent configurable."],
       ["⚡", "4 · VTLOgenerat0r", "Générez des dorks Google ciblés, vérifiez ceux qui répondent, enchaînez les pistes ; le moteur apprend ce qui fonctionne."],
+      ["🧩", "5 · ✓T+|ext", "Une seule cible, 19 outils de recherche : fuites, réputation, TLS, DNS, réseau. Résultats en direct quand c'est possible, lien direct vers chaque outil, rapport exportable."],
       ["🔌", "Pont réseau", "Dans l'APK (ou avec le serveur local sur PC), un pont natif contourne les limites du navigateur : sockets TLS, scan de ports, WHOIS, DNS UDP. Prêt ?"]],
-    en: [["📡", "∇TLO <span class='ac'>W3B1</span>", "Five recon and OSINT tools in a single app, on Android and on PC.", "⚠ Only on targets you are authorized to assess."],
+    en: [["📡", "∇TLO <span class='ac'>W3B1</span>", "Five recon and OSINT tools plus the ✓T+|ext extension in a single app, on Android and on PC.", "⚠ Only on targets you are authorized to assess."],
       ["🛰", "1 · w3bch3ck", "Enter an address: DNS, certificate, headers, cookies, ports, tech stack, mail, reputation… results arrive card by card."],
       ["🌐", "2 · VTLOsint & Live Lab", "A six-phase investigation pipeline, hundreds of tools, a dork generator, an EXIF reader and live queries (DNS, RDAP, IP, VIN, Wi-Fi…)."],
       ["🔶", "3 · VTLOsh0d_", "The full Shodan cheat-sheet against the official API, with your key, filters and a browser with configurable User-Agent."],
       ["⚡", "4 · VTLOgenerat0r", "Generate targeted Google dorks, check which ones answer, chain the leads; the engine learns what works."],
+      ["🧩", "5 · ✓T+|ext", "One target, 19 research tools: leaks, reputation, TLS, DNS, network. Live results where possible, a direct link to each tool, one exportable report."],
       ["🔌", "Network bridge", "In the APK (or with the local server on PC) a native bridge lifts browser limits: TLS sockets, port scans, WHOIS, UDP DNS. Ready?"]]
   };
   VT.guide = function () {

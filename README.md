@@ -2,7 +2,7 @@
 
 # ∇TLO ToolkitW3B1
 
-One universal app — **Android** and **web** — that brings together every function of five VTLO projects:
+One universal app — **Android** and **web** — that brings together every function of five VTLO projects, plus the **✓T+|ext** extension:
 
 | Module | From | What it does |
 |---|---|---|
@@ -11,6 +11,35 @@ One universal app — **Android** and **web** — that brings together every fun
 | **Live Lab** | `VTLOsint/mods/VTLOsint_mod` | 344 resources in 19 categories (CyberSudo catalogue), per-site search, Live Lab for text, email, phone, username, domain, IP, image, VIN, BSSID, BTC with live panels (Gravatar, EmailRep, MX, DNS, RDAP, crt.sh, Wayback, ipwho.is, InternetDB, NHTSA…), notes. |
 | **Sh0d_** | `VTLO/VTLOsh0d_` | Shodan API: key check, 127 catalogued dorks in 11 categories, filters (country, city, org, product, OS, port, device), paged search + export, host lookup with InternetDB. |
 | **Generat0r** | `VTLO/VTLOgenerat0r` | Google dork generator: 98 seeds, new-dork synthesis with a learning engine (weighted bandit), auto-check through Google Programmable Search, chaining, export. |
+| **✓T+\|ext** | built-in extension | One target (domain, URL, IP or e-mail), 19 external research tools, a direct link to each, JSON / Markdown report. |
+
+## ✓T+|ext
+
+<p align="center"><img src="assets/ext-banner.svg" alt="✓T+|ext — one target, nineteen tools" width="100%"></p>
+
+| Tool | Result inside the app |
+|---|---|
+| Hudson Rock | Infostealer counts for a domain or e-mail (no logins, passwords or machine names). The service can refuse requests from apps; use the link then |
+| VirusTotal | Engine verdicts, with your API key |
+| URLScan | Public scans and latest report |
+| Sucuri SiteCheck | Rating and warnings (unofficial endpoint) |
+| Blacklist Checker | DNS blacklist lookups made by the app |
+| SSL Labs | Grade with your registered API e-mail, otherwise W3B1's certificate check |
+| Mozilla Observatory | Grade and score |
+| PageSpeed Insights | Mobile and desktop scores (your Google API key avoids the shared quota) |
+| Domain Tools | WHOIS / RDAP lookup made by the app |
+| NS Lookup, DNS Checker | DNS records and resolver comparison |
+| DNSDumpster | Its API with your key, otherwise HackerTarget host search |
+| Shodan | InternetDB ports, tags and CVEs |
+| Censys | Certificate-log names resolved by the app (crt.sh) |
+| BGP Tools | ASN and prefix (RIPEstat) |
+| Cloudflare Radar | Traffic source locations, with your API token |
+| Archive | Wayback Machine history |
+| Built With | Technology detection made by the app |
+| Similar Web | Tranco popularity rank only; traffic figures are on the site |
+
+Keys and tokens go in **Settings**. Calls that carry one need the Android app or the local server.
+
 
 ## Downloads
 
@@ -68,6 +97,7 @@ assets/     banner
 
 ## Changelog
 
+- **1.1.0** — new ✓T+|ext extension (19 external research tools on one target).
 - **1.0.1** — w3bch3ck sync (`2e31f75`, w3bch3ck 1.0.1): checks the platform can't run are reported as *skipped* instead of failed (traceroute on Android or without a `traceroute` binary), DNSSEC lookup times out after 10 s, Android bridge falls back to the device's DNS servers then public resolvers when the system resolver fails (SNI and Host kept on the real name), the PC server survives stray socket errors and explains a busy port.
 - **1.0.0** — first release.
 

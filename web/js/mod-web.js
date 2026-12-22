@@ -633,6 +633,7 @@
     } }
   ];
   VT.WEB_CHECKS = CHECKS;
+  VT.web = { Ctx: Ctx, normalize: normalize, apex: apex, isIp: isIp };
   var GROUPS = [["all", "All"], ["net", "Network"], ["dns", "DNS"], ["sec", "Security"], ["content", "Content"], ["rep", "Reputation"]];
 
   /* ------------------------------------------------------------ view */
